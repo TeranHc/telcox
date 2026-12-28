@@ -64,10 +64,6 @@ Al terminar, los tres contenedores aparecerán agrupados automáticamente en **D
 
 * **Frontend:** http://localhost:4200/login
 * **Backend (Panel Administrativo):** http://localhost:8000/admin/
-* **API - Paquetes:** http://localhost:8000/api/paquetes/
-* **API - Login:** `POST` http://localhost:8000/api/login/
-* **API - Consumo de cliente:** http://localhost:8000/api/consumo/1/
-* **MySQL (si deseas inspeccionarlo externamente):** host `127.0.0.1`, puerto `3307`, base de datos `telcox_db`, usuario `root`, contraseña `root`.
 
 ---
 
