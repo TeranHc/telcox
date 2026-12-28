@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: telcox_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: telcox_db
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: telcox_django
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - PORT=8000
+      - DEBUG=True
+      - DATABASE_URL=mysql://root:root@db:3306/telcox_db
+
+  frontend:
+    build: ./frontend/telcox-frontend
+    container_name: telcox_angular
+    restart: unless-stopped
+    ports:
+      - "4200:3000"
+    environment:
+      - PORT=3000
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
